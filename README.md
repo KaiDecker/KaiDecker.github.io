@@ -40,7 +40,7 @@
 
 ### 更新项目
 
-编辑 `_data/projects.yml`。首页由 `index.html` 中的 `featured_anchors` 选择 Exagium、OPEN SHIFT、Hermes Agent #82357，项目页展示全部项目。
+编辑 `_data/projects.yml`。首页由 `index.html` 中的 `featured_anchors` 选择 Exagium、OPEN SHIFT 和 Hermes Labs 的钉钉修复，项目页展示全部项目。
 
 每个项目支持中英文简介和公开状态：
 

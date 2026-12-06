@@ -33,38 +33,160 @@
   accent: amber
   featured: true
 
-- title: "Hermes Agent · PR #82357"
-  repo: hermes-agent-pr-82357
+- title: "Orca · 默认 WSL 主机选择"
+  repo: orca-pr-57596
+  category: Open Source
+  anchor: orca-wsl-add-project
+  eyebrow: Open Source
+  description: 修复 Orca 在 Windows 上添加项目时忽略默认 WSL 发行版的问题。原补丁在 Windows Electron 和真实 WSL2 环境中验证，后经维护者扩充边界处理并合入上游，KaiDecker 获共同作者署名。
+  description_en: Fixed Windows Add Project host selection to honor an available default WSL distro. Validated the original patch in Electron with a real WSL2 host. Merged upstream through a maintainer follow-up with co-authorship credited.
+  tech:
+    - TypeScript
+    - Electron
+    - WSL2
+  url: https://github.com/stablyai/orca/pull/57596
+  link_label: "合入 PR #57596"
+  original_pr_url: https://github.com/stablyai/orca/pull/55482
+  status: 已合入上游
+  accent: blue
+  featured: false
+
+- title: "Orca · 会话恢复列表过滤"
+  repo: orca-pr-54736
+  category: Open Source
+  anchor: orca-empty-resume-sessions
+  eyebrow: Open Source
+  description: 定位并修复 Orca 的 /resume 列表显示无法恢复的空会话问题，并在 Windows 上用真实 OpenCode 会话验证。与维护者协作将过滤扩展到其他 Agent，保留可恢复的会话与有效搜索结果。PR #54736 已合入上游。
+  description_en: Diagnosed and fixed empty, non-resumable sessions appearing in Orca's /resume picker, and verified the original fix with OpenCode on Windows. The merged PR applies the filter across agents while keeping recoverable sessions and real search matches.
+  tech:
+    - TypeScript
+    - React
+    - Regression testing
+  url: https://github.com/stablyai/orca/pull/54736
+  link_label: "合入 PR #54736"
+  status: 已合入上游
+  accent: green
+  featured: false
+
+- title: "vLLM · Hermes 流式工具名称解析"
+  repo: vllm-pr-71050
+  category: Open Source
+  anchor: vllm-hermes-streaming-tool-names
+  eyebrow: Open Source
+  description: 修复 Hermes 工具解析器在流式响应中未解码 JSON 转义函数名的问题，使流式与非流式接口返回一致，并补充解析器与 HTTP 接口的回归测试。
+  description_en: Decode JSON-escaped function names in the Hermes streaming tool parser and add parser and HTTP regression coverage for parity with non-streaming responses.
+  tech:
+    - Python
+    - Streaming
+    - Regression testing
+  url: https://github.com/vllm-project/vllm/pull/71050
+  link_label: "开放 PR #71050"
+  status: 开放
+  accent: violet
+  featured: false
+
+- title: "Hermes Agent · TUI 队列阻塞提示"
+  repo: hermes-agent-pr-162770
+  category: Open Source
+  anchor: hermes-agent-tui-blocked-queue
+  eyebrow: Open Source
+  description: 队首输入未确认时，在 TUI 中显示队列阻塞状态，并按平台和输入类型提示如何重试或丢弃。使用隔离环境在 Windows 和 WSL 中验证了两条恢复路径。
+  description_en: Show when an unconfirmed input blocks the TUI queue and provide platform-specific recovery hints. Verified retry and discard in isolated Windows and WSL environments.
+  tech:
+    - TypeScript
+    - TUI
+    - Regression testing
+  url: https://github.com/NousResearch/hermes-agent/pull/162770
+  link_label: "开放 PR #162770"
+  status: 开放
+  accent: green
+  featured: false
+
+- title: "llama.cpp · GGUFReader 严格校验"
+  repo: llama-cpp-pr-33173
+  category: Open Source
+  anchor: llama-cpp-gguf-reader-strict-validation
+  eyebrow: Open Source
+  description: 为 Python GGUFReader 提议可选的严格校验，检查张量布局和元数据键，同时保留默认读取行为。补充了回归用例，最终提交的 24 项 GGUF Python 测试全部通过。
+  description_en: Proposed opt-in strict validation for tensor layout and metadata keys in the Python GGUF reader while preserving default behavior. All 24 GGUF Python tests passed on the final submitted revision.
+  tech:
+    - Python
+    - GGUF
+    - Regression testing
+  url: https://github.com/ggml-org/llama.cpp/pull/33173
+  link_label: "开放 PR #33173"
+  status: 开放
+  accent: blue
+  featured: false
+
+- title: "OpenCode · 按会话取消后台 Shell"
+  repo: opencode-pr-66785
+  category: Open Source
+  anchor: opencode-session-shell-cancellation
+  eyebrow: Open Source
+  description: 提议按会话批量取消后台 Shell 的 API，可选择包含子会话。复用现有取消逻辑，并在原生 Windows 和 WSL2 中验证后台进程树清理。
+  description_en: Proposed an API to cancel background shells for a session and optionally its child sessions. Verified process-tree cleanup on native Windows and WSL2.
+  tech:
+    - TypeScript
+    - Session API
+    - Windows
+  url: https://github.com/anomalyco/opencode/pull/66785
+  link_label: "草稿 PR #66785"
+  status: 草稿
+  accent: amber
+  featured: false
+
+- title: "OpenCode · 未加载目录的 VCS 查询"
+  repo: opencode-pr-66707
+  category: Open Source
+  anchor: opencode-cold-vcs-workerd
+  eyebrow: Open Source
+  description: 调查读取未加载目录的分支信息时启动 MCP 服务所带来的开销，完成基准对照并补充 Workerd 回归测试。该测试已纳入另一位贡献者的开放 PR #66707，KaiDecker 获共同作者署名。
+  description_en: Benchmarked the overhead of starting MCP services on branch lookups for unloaded directories and contributed Workerd regression coverage to the open PR #66707 with co-authorship credited.
+  tech:
+    - TypeScript
+    - VCS
+    - Workerd
+  url: https://github.com/anomalyco/opencode/pull/66707
+  link_label: "协作 PR #66707"
+  original_pr_url: https://github.com/anomalyco/opencode/pull/66762
+  status: 开放
+  accent: blue
+  featured: false
+
+- title: "Hermes Labs · 钉钉消息接收修复"
+  repo: hermes-labs-plugins-pr-125
   category: Open Source
   anchor: open-source-regression
   eyebrow: Open Source
-  description: 修复 DingTalk 依赖加载问题，并补充回归测试。
-  description_en: Fixed stale _IncomingHandler inheritance after restoring the DingTalk lazy dependency, with a regression test; the focused suite passed all 32 tests.
+  description: 修复钉钉 SDK 延迟加载后机器人仍收不到消息的问题。适配器迁至 Hermes Labs 后，将修复和回归测试移植到插件仓库。Windows 上 72 项钉钉插件测试全部通过。
+  description_en: Fixed inbound DingTalk message handling after lazy SDK loading. Ported the fix and regression test to Hermes Labs after the adapter moved. All 72 DingTalk plugin tests passed on Windows.
   tech:
     - Python
     - Regression testing
     - Dependency handling
-  url: https://github.com/NousResearch/hermes-agent/pull/82357
-  link_label: 查看 PR
-  status: PR 记录
+  url: https://github.com/NousResearch/hermes-labs-plugins/pull/125
+  link_label: "开放 PR #125"
+  original_pr_url: https://github.com/NousResearch/hermes-agent/pull/82357
+  status: 开放
   accent: green
   featured: true
 
-- title: "Hermes Agent · PR #82470"
+- title: "Hermes Agent · 结构化压缩上下文"
   repo: hermes-agent-pr-82470
   category: Open Source
   anchor: open-source-context
   eyebrow: Open Source
-  description: 为压缩流程增加结构化 CompressionContext 与 key_facts，同时保持 legacy string compatibility，并在进入流程前完成 sanitization；测试通过 97 项。
-  description_en: Added structured CompressionContext and key_facts to the compression flow while preserving legacy string compatibility and sanitizing inputs; 97 tests passed.
+  description: 为记忆提供方增加结构化压缩上下文，让关键事实进入压缩流程，同时兼容旧版字符串返回值。更新后的 133 项定向测试通过，覆盖关键事实在检查点和插件流程中的传递与脱敏。
+  description_en: Added structured pre-compression context for memory providers while preserving support for legacy string returns. After rebasing, 133 focused tests passed, covering key-fact propagation and sanitization across checkpoints and plugins.
   tech:
     - Python
     - Context modeling
     - Input sanitization
     - Compatibility
   url: https://github.com/NousResearch/hermes-agent/pull/82470
-  link_label: 查看 PR
-  status: PR 记录
+  link_label: "开放 PR #82470"
+  status: 开放
   accent: blue
   featured: false
 
